@@ -35,6 +35,11 @@ public class UsuarioAdapter implements UsuarioRepository {
     }
 
     @Override
+    public Optional<Usuario> findByEmailIgnoreCase(String email) {
+        return jpaRepository.findByEmailIgnoreCase(email).map(usuario -> mapper.toDomain(usuario));
+    }
+
+    @Override
     public List<Usuario> findAll() {
         return jpaRepository.findAll().stream().map(usuario -> mapper.toDomain(usuario)).toList();
     }

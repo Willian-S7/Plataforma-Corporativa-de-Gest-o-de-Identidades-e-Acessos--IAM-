@@ -13,6 +13,8 @@ public interface UsuarioRepository {
 
     List<Usuario> findAll();
 
+    Optional<Usuario> findByEmailIgnoreCase(String email);
+
     boolean existsByEmailIgnoreCase(String email);
 
     boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
