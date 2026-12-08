@@ -9,10 +9,10 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.wil.gestao_de_identidades_e_acessos.domain.exception.DepartamentoInativoException;
-import com.wil.gestao_de_identidades_e_acessos.domain.exception.DepartamentoIsAtivoException;
-import com.wil.gestao_de_identidades_e_acessos.domain.exception.DepartamentoJaExistenteException;
-import com.wil.gestao_de_identidades_e_acessos.domain.exception.DepartamentoNotFoundException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoException.DepartamentoInativoException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoException.DepartamentoIsAtivoException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoException.DepartamentoJaExistenteException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoException.DepartamentoNotFoundException;
 import com.wil.gestao_de_identidades_e_acessos.presentation.dto.response.ErroResponse;
 
 @RestControllerAdvice

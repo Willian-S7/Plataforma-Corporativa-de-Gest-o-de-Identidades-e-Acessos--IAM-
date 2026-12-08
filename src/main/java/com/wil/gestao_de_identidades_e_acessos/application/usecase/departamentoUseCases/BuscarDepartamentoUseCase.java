@@ -1,9 +1,8 @@
 package com.wil.gestao_de_identidades_e_acessos.application.usecase.departamentoUseCases;
-import com.wil.gestao_de_identidades_e_acessos.domain.exception.DepartamentoNotFoundException;
-
 import org.springframework.stereotype.Service;
 
 import com.wil.gestao_de_identidades_e_acessos.application.port.DepartamentoRepository;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoException.DepartamentoNotFoundException;
 import com.wil.gestao_de_identidades_e_acessos.domain.model.Departamento;
 
 @Service 

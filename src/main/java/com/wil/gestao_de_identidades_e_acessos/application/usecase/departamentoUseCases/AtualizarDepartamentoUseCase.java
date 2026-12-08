@@ -4,8 +4,8 @@ import org.springframework.stereotype.Service;
 
 import com.wil.gestao_de_identidades_e_acessos.application.dto.input.AtualizarDepartamentoInput;
 import com.wil.gestao_de_identidades_e_acessos.application.port.DepartamentoRepository;
-import com.wil.gestao_de_identidades_e_acessos.domain.exception.DepartamentoInativoException;
-import com.wil.gestao_de_identidades_e_acessos.domain.exception.DepartamentoJaExistenteException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoException.DepartamentoInativoException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoException.DepartamentoJaExistenteException;
 import com.wil.gestao_de_identidades_e_acessos.domain.model.Departamento;
 
 import jakarta.transaction.Transactional;
