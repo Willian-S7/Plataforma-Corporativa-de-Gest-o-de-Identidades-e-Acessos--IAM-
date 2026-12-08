@@ -1,4 +1,4 @@
-package com.wil.gestao_de_identidades_e_acessos.application.usecase;
+package com.wil.gestao_de_identidades_e_acessos.application.usecase.departamentoUseCases;
 
 import org.springframework.stereotype.Service;
 
@@ -21,7 +21,7 @@ public class AtualizarDepartamentoUseCase {
         this.buscarDepartamentoUseCase = buscarDepartamentoUseCase;
     }
 
-    @Transactional 
+    @Transactional
     public Departamento atualizarDepartamento(Long id, AtualizarDepartamentoInput input) {
         Departamento departamento = buscarDepartamentoUseCase.buscarDepartamentoById(id);
 

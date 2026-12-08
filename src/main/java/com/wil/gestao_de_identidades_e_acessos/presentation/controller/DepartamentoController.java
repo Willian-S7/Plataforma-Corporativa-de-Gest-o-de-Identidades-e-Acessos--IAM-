@@ -15,12 +15,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.wil.gestao_de_identidades_e_acessos.application.dto.input.AtualizarDepartamentoInput;
 import com.wil.gestao_de_identidades_e_acessos.application.dto.input.CriarDepartamentoInput;
-import com.wil.gestao_de_identidades_e_acessos.application.usecase.AtivarDepartamentoUseCase;
-import com.wil.gestao_de_identidades_e_acessos.application.usecase.AtualizarDepartamentoUseCase;
-import com.wil.gestao_de_identidades_e_acessos.application.usecase.BuscarDepartamentoUseCase;
-import com.wil.gestao_de_identidades_e_acessos.application.usecase.CriarDepartamentoUseCase;
-import com.wil.gestao_de_identidades_e_acessos.application.usecase.DesativarDepartamentoUseCase;
-import com.wil.gestao_de_identidades_e_acessos.application.usecase.ListarDepartamentosUseCase;
+import com.wil.gestao_de_identidades_e_acessos.application.usecase.departamentoUseCases.AtivarDepartamentoUseCase;
+import com.wil.gestao_de_identidades_e_acessos.application.usecase.departamentoUseCases.AtualizarDepartamentoUseCase;
+import com.wil.gestao_de_identidades_e_acessos.application.usecase.departamentoUseCases.BuscarDepartamentoUseCase;
+import com.wil.gestao_de_identidades_e_acessos.application.usecase.departamentoUseCases.CriarDepartamentoUseCase;
+import com.wil.gestao_de_identidades_e_acessos.application.usecase.departamentoUseCases.DesativarDepartamentoUseCase;
+import com.wil.gestao_de_identidades_e_acessos.application.usecase.departamentoUseCases.ListarDepartamentosUseCase;
 import com.wil.gestao_de_identidades_e_acessos.domain.model.Departamento;
 import com.wil.gestao_de_identidades_e_acessos.presentation.dto.request.DepartamentoRequest;
 import com.wil.gestao_de_identidades_e_acessos.presentation.dto.response.DepartamentoResponse;

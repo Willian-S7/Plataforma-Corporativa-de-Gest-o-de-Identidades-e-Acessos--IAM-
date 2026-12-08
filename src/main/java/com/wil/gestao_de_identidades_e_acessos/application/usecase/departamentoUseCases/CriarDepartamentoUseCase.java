@@ -1,4 +1,4 @@
-package com.wil.gestao_de_identidades_e_acessos.application.usecase;
+package com.wil.gestao_de_identidades_e_acessos.application.usecase.departamentoUseCases;
 
 import java.time.Instant;
 

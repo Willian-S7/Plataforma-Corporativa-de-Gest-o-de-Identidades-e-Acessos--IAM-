@@ -1,0 +1,20 @@
+package com.wil.gestao_de_identidades_e_acessos.application.port;
+
+import java.util.List;
+import java.util.Optional;
+
+import com.wil.gestao_de_identidades_e_acessos.domain.model.Usuario;
+
+public interface UsuarioRepository {
+
+    Usuario save(Usuario usuario);
+
+    Optional<Usuario> findById(Long id);
+
+    List<Usuario> findAll();
+
+    boolean existsByEmailIgnoreCase(String email);
+
+    boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
+
+}
