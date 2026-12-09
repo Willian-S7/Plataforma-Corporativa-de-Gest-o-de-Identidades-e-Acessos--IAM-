@@ -1,21 +1,46 @@
 package com.wil.gestao_de_identidades_e_acessos.application.usecase.usuarioUseCases;
 
-import com.wil.gestao_de_identidades_e_acessos.application.port.UsuarioRepository;
+import java.time.Duration;
+import java.time.Instant;
 
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.wil.gestao_de_identidades_e_acessos.application.port.UsuarioRepository;
+import com.wil.gestao_de_identidades_e_acessos.domain.enums.StatusUsuario;
+import com.wil.gestao_de_identidades_e_acessos.domain.model.Usuario;
+import com.wil.gestao_de_identidades_e_acessos.infrastructure.config.PoliticaAutenticacao;
+
+@Service
 public class RegistrarFalhaLoginUseCase {
 
     private final UsuarioRepository usuarioRepository;
     private final BuscarUsuarioUseCase buscarUsuarioUseCase;
+    private final PoliticaAutenticacao politicaAutenticacao;
 
-    public RegistrarFalhaLoginUseCase(UsuarioRepository usuarioRepository, BuscarUsuarioUseCase buscarUsuarioUseCase) {
+    public RegistrarFalhaLoginUseCase(UsuarioRepository usuarioRepository, BuscarUsuarioUseCase buscarUsuarioUseCase, PoliticaAutenticacao politicaAutenticacao) {
         this.usuarioRepository = usuarioRepository;
         this.buscarUsuarioUseCase = buscarUsuarioUseCase;
+        this.politicaAutenticacao = politicaAutenticacao;
     }
 
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void registrarFalha(Long usuarioId) {
-
+        int limiteTentativas = politicaAutenticacao.limiteTentativas();
+        Duration duracao = politicaAutenticacao.duracaoBloqueio();
         
+        Usuario usuario = buscarUsuarioUseCase.buscarUsuario(usuarioId);
 
+        usuario.setTentativasFalhas(usuario.getTentativasFalhas() + 1);
+
+        if (usuario.getTentativasFalhas() >= limiteTentativas) {
+            usuario.setStatus(StatusUsuario.BLOQUEADO);
+            usuario.setBloqueadoAte(Instant.now().plus(duracao));
+        }
+
+        usuarioRepository.save(usuario);
     }
+
 
 }

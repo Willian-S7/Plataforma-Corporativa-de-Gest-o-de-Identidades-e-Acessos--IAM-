@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 
 import com.wil.gestao_de_identidades_e_acessos.application.port.UsuarioRepository;
 import com.wil.gestao_de_identidades_e_acessos.domain.enums.StatusUsuario;
-import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.UsuarioBloqueadoException;
 import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.UsuarioInativoException;
 import com.wil.gestao_de_identidades_e_acessos.domain.model.Usuario;
 
@@ -26,11 +25,7 @@ public class DesativarUsuarioUseCase {
         Usuario usuario = buscarUsuarioUseCase.buscarUsuario(id);
 
         if (usuario.getStatus() == StatusUsuario.INATIVO){
-            throw new UsuarioInativoException("Usuário já ativo");
-        }
-
-        if (usuario.getStatus() == StatusUsuario.BLOQUEADO) {
-            throw new UsuarioBloqueadoException("Usuário bloqueado");
+            throw new UsuarioInativoException("Usuário já inativo");
         }
 
         usuario.setStatus(StatusUsuario.INATIVO);
