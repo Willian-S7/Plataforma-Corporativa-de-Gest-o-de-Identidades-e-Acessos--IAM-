@@ -5,6 +5,7 @@ import java.time.Instant;
 import org.springframework.stereotype.Service;
 
 import com.wil.gestao_de_identidades_e_acessos.application.dto.input.CriarUsuarioInput;
+import com.wil.gestao_de_identidades_e_acessos.application.port.IdempotencyRepository;
 import com.wil.gestao_de_identidades_e_acessos.application.port.PasswordHasherUsuario;
 import com.wil.gestao_de_identidades_e_acessos.application.port.UsuarioRepository;
 import com.wil.gestao_de_identidades_e_acessos.application.usecase.departamentoUseCases.BuscarDepartamentoUseCase;
@@ -21,16 +22,20 @@ public class CriarUsuarioUseCase {
     private final UsuarioRepository usuarioRepository;
     private final PasswordHasherUsuario passwordHasherUsuario;
     private final BuscarDepartamentoUseCase buscarDepartamentoUseCase;
+    private final IdempotencyRepository idempotencyRepository;
 
-    public CriarUsuarioUseCase(UsuarioRepository usuarioRepository, PasswordHasherUsuario passwordHasherUsuario, BuscarDepartamentoUseCase buscarDepartamentoUseCase) {
+    public CriarUsuarioUseCase(UsuarioRepository usuarioRepository, PasswordHasherUsuario passwordHasherUsuario, BuscarDepartamentoUseCase buscarDepartamentoUseCase, IdempotencyRepository idempotencyRepository) {
         this.usuarioRepository = usuarioRepository;
         this.passwordHasherUsuario = passwordHasherUsuario;
         this.buscarDepartamentoUseCase = buscarDepartamentoUseCase;
+        this.idempotencyRepository = idempotencyRepository;
     }
 
     @Transactional
-    public Usuario criarUsuario(CriarUsuarioInput input){
+    public Usuario criarUsuario(CriarUsuarioInput input, String idempotencyKey){
 
+        idempotencyRepository.registrarSeNaoExistir(idempotencyKey, idempotencyKey);
+        
         if (usuarioRepository.existsByEmailIgnoreCase(input.email())) {
             throw new UsuarioEmailJaExisteException("Email já cadastrado");
         }

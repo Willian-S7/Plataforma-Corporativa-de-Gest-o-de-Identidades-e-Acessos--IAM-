@@ -1,7 +1,6 @@
 package com.wil.gestao_de_identidades_e_acessos.application.usecase.usuarioUseCases;
 
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import com.wil.gestao_de_identidades_e_acessos.application.dto.input.AutenticarUsuarioInput;
 import com.wil.gestao_de_identidades_e_acessos.application.port.PasswordHasherUsuario;

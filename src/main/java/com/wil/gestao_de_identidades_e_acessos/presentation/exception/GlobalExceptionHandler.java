@@ -13,6 +13,12 @@ import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoExce
 import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoException.DepartamentoIsAtivoException;
 import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoException.DepartamentoJaExistenteException;
 import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoException.DepartamentoNotFoundException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.CredenciaisInvalidasException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.UsuarioBloqueadoException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.UsuarioEmailJaExisteException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.UsuarioInativoException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.UsuarioNotFoundException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.UsuarioPendenteException;
 import com.wil.gestao_de_identidades_e_acessos.presentation.dto.response.ErroResponse;
 
 @RestControllerAdvice
@@ -45,5 +51,61 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.badRequest().body(erro);
+    }
+
+    @ExceptionHandler(UsuarioNotFoundException.class)
+    public ResponseEntity<ErroResponse> tratarUsuarioNotFound(UsuarioNotFoundException exception) {
+        ErroResponse erro = new ErroResponse(
+            HttpStatus.NOT_FOUND.value(), exception.getMessage(), Instant.now()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
+    }
+
+    @ExceptionHandler(UsuarioEmailJaExisteException.class)
+    public ResponseEntity<ErroResponse> tratarUsuarioEmailJaExiste(UsuarioEmailJaExisteException exception) {
+        ErroResponse erro = new ErroResponse(
+            HttpStatus.CONFLICT.value(), exception.getMessage(), Instant.now()
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(erro);
+    }
+
+    @ExceptionHandler(CredenciaisInvalidasException.class)
+    public ResponseEntity<ErroResponse> TratarCredenciaisInvalidas(CredenciaisInvalidasException exception) {
+        ErroResponse erro = new ErroResponse(
+            HttpStatus.UNAUTHORIZED.value(), exception.getMessage(), Instant.now()
+        );
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(erro);
+    }
+
+    @ExceptionHandler(UsuarioBloqueadoException.class)
+    public ResponseEntity<ErroResponse> TratarUsuarioBloqueado(UsuarioBloqueadoException exception) {
+        ErroResponse erro = new ErroResponse(
+            HttpStatus.LOCKED.value(), exception.getMessage(), Instant.now()
+        );
+        return ResponseEntity.status(HttpStatus.LOCKED).body(erro);
+    }
+    
+    @ExceptionHandler(UsuarioInativoException.class)
+    public ResponseEntity<ErroResponse> TratarUsuarioInativo(UsuarioInativoException exception) {
+        ErroResponse erro = new ErroResponse(
+            HttpStatus.FORBIDDEN.value(), exception.getMessage(), Instant.now()
+        );
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(erro);
+    }
+
+    @ExceptionHandler(UsuarioPendenteException.class)
+    public ResponseEntity<ErroResponse> TratarUsuarioInativo(UsuarioPendenteException exception) {
+        ErroResponse erro = new ErroResponse(
+            HttpStatus.FORBIDDEN.value(), exception.getMessage(), Instant.now()
+        );
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(erro);
+    }
+
+    @ExceptionHandler(UsuarioEmailJaExisteException.class)
+    public ResponseEntity<ErroResponse> TratarUsuarioExistsByEmail(UsuarioEmailJaExisteException exception) {
+        ErroResponse erro = new ErroResponse(
+            HttpStatus.CONFLICT.value(), exception.getMessage(), Instant.now()
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(erro);
     }
 }
