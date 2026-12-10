@@ -3,12 +3,16 @@ package com.wil.gestao_de_identidades_e_acessos.infrastructure.persistence.adapt
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.wil.gestao_de_identidades_e_acessos.application.port.UsuarioRepository;
 import com.wil.gestao_de_identidades_e_acessos.domain.model.Usuario;
 import com.wil.gestao_de_identidades_e_acessos.infrastructure.persistence.entity.UsuarioEntity;
 import com.wil.gestao_de_identidades_e_acessos.infrastructure.persistence.mapper.UsuarioMapper;
 import com.wil.gestao_de_identidades_e_acessos.infrastructure.persistence.repository.UsuarioJpaRepository;
 
+@Repository
 public class UsuarioAdapter implements UsuarioRepository {
 
     private UsuarioJpaRepository jpaRepository;
@@ -35,6 +39,7 @@ public class UsuarioAdapter implements UsuarioRepository {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Optional<Usuario> findByEmailIgnoreCase(String email) {
         return jpaRepository.findByEmailIgnoreCase(email).map(usuario -> mapper.toDomain(usuario));
     }
@@ -52,5 +57,10 @@ public class UsuarioAdapter implements UsuarioRepository {
     @Override
     public boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id) {
         return jpaRepository.existsByEmailIgnoreCaseAndIdNot(email, id);
+    }
+
+    @Override
+    public Optional<Usuario> findByIdForUpdate(Long id){
+        return jpaRepository.findByIdForUpdate(id).map(usuario -> mapper.toDomain(usuario));
     }
 }

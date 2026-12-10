@@ -32,7 +32,8 @@ public class AutenticarUsuarioUseCase {
         this.registrarFalhaLoginUseCase = registrarFalhaLoginUseCase;
         this.registrarLoginUseCase = registrarLoginUseCase;
     }
-    @Transactional
+
+    //metodo sera sem Transactional
     public Usuario autenticarUsuario(AutenticarUsuarioInput input) {
         Usuario usuario = usuarioRepository.findByEmailIgnoreCase(input.email()).orElseThrow(() -> new CredenciaisInvalidasException("Email ou senha inválidos"));
 

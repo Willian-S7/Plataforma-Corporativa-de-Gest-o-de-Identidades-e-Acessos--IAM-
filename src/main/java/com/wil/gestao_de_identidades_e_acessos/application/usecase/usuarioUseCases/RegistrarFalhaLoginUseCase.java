@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.wil.gestao_de_identidades_e_acessos.application.port.UsuarioRepository;
 import com.wil.gestao_de_identidades_e_acessos.domain.enums.StatusUsuario;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.UsuarioNotFoundException;
 import com.wil.gestao_de_identidades_e_acessos.domain.model.Usuario;
 import com.wil.gestao_de_identidades_e_acessos.infrastructure.config.PoliticaAutenticacao;
 
@@ -16,12 +17,10 @@ import com.wil.gestao_de_identidades_e_acessos.infrastructure.config.PoliticaAut
 public class RegistrarFalhaLoginUseCase {
 
     private final UsuarioRepository usuarioRepository;
-    private final BuscarUsuarioUseCase buscarUsuarioUseCase;
     private final PoliticaAutenticacao politicaAutenticacao;
 
-    public RegistrarFalhaLoginUseCase(UsuarioRepository usuarioRepository, BuscarUsuarioUseCase buscarUsuarioUseCase, PoliticaAutenticacao politicaAutenticacao) {
+    public RegistrarFalhaLoginUseCase(UsuarioRepository usuarioRepository, PoliticaAutenticacao politicaAutenticacao) {
         this.usuarioRepository = usuarioRepository;
-        this.buscarUsuarioUseCase = buscarUsuarioUseCase;
         this.politicaAutenticacao = politicaAutenticacao;
     }
 
@@ -30,8 +29,8 @@ public class RegistrarFalhaLoginUseCase {
         int limiteTentativas = politicaAutenticacao.limiteTentativas();
         Duration duracao = politicaAutenticacao.duracaoBloqueio();
         
-        Usuario usuario = buscarUsuarioUseCase.buscarUsuario(usuarioId);
-
+        Usuario usuario = usuarioRepository.findByIdForUpdate(usuarioId)
+        .orElseThrow(() -> new UsuarioNotFoundException("Usuario não encontrado"));;
         usuario.setTentativasFalhas(usuario.getTentativasFalhas() + 1);
 
         if (usuario.getTentativasFalhas() >= limiteTentativas) {

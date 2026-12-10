@@ -3,8 +3,13 @@ package com.wil.gestao_de_identidades_e_acessos.infrastructure.persistence.repos
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.wil.gestao_de_identidades_e_acessos.infrastructure.persistence.entity.UsuarioEntity;
+
+import jakarta.persistence.LockModeType;
 
 public interface UsuarioJpaRepository extends JpaRepository<UsuarioEntity, Long> {
 
@@ -13,5 +18,9 @@ public interface UsuarioJpaRepository extends JpaRepository<UsuarioEntity, Long>
     boolean existsByEmailIgnoreCase(String email);
 
     boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT usu FROM UsuarioEntity usu WHERE usu.id = :id")
+    Optional<UsuarioEntity> findByIdForUpdate(@Param("id") Long id);
     
 }

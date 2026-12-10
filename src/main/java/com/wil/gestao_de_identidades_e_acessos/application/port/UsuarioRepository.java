@@ -19,4 +19,6 @@ public interface UsuarioRepository {
 
     boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
 
+    Optional<Usuario> findByIdForUpdate(Long id);
+
 }
