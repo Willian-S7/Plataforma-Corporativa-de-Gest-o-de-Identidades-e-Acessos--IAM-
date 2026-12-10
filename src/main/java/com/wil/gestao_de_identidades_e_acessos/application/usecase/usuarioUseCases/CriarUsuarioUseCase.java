@@ -7,12 +7,15 @@ import org.springframework.stereotype.Service;
 import com.wil.gestao_de_identidades_e_acessos.application.dto.input.CriarUsuarioInput;
 import com.wil.gestao_de_identidades_e_acessos.application.port.IdempotencyRepository;
 import com.wil.gestao_de_identidades_e_acessos.application.port.PasswordHasherUsuario;
+import com.wil.gestao_de_identidades_e_acessos.application.port.RequestFingerprintGenerator;
 import com.wil.gestao_de_identidades_e_acessos.application.port.UsuarioRepository;
 import com.wil.gestao_de_identidades_e_acessos.application.usecase.departamentoUseCases.BuscarDepartamentoUseCase;
 import com.wil.gestao_de_identidades_e_acessos.domain.enums.StatusUsuario;
 import com.wil.gestao_de_identidades_e_acessos.domain.exception.departamentoException.DepartamentoInativoException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.IdempotencyKeyReutilizadaException;
 import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.UsuarioEmailJaExisteException;
 import com.wil.gestao_de_identidades_e_acessos.domain.model.Departamento;
+import com.wil.gestao_de_identidades_e_acessos.domain.model.Idempotency;
 import com.wil.gestao_de_identidades_e_acessos.domain.model.Usuario;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,19 +26,38 @@ public class CriarUsuarioUseCase {
     private final PasswordHasherUsuario passwordHasherUsuario;
     private final BuscarDepartamentoUseCase buscarDepartamentoUseCase;
     private final IdempotencyRepository idempotencyRepository;
+    private final RequestFingerprintGenerator requestFingerprintGenerator;
 
-    public CriarUsuarioUseCase(UsuarioRepository usuarioRepository, PasswordHasherUsuario passwordHasherUsuario, BuscarDepartamentoUseCase buscarDepartamentoUseCase, IdempotencyRepository idempotencyRepository) {
+    public CriarUsuarioUseCase(UsuarioRepository usuarioRepository, PasswordHasherUsuario passwordHasherUsuario, BuscarDepartamentoUseCase buscarDepartamentoUseCase, IdempotencyRepository idempotencyRepository, RequestFingerprintGenerator requestFingerprintGenerator) {
         this.usuarioRepository = usuarioRepository;
         this.passwordHasherUsuario = passwordHasherUsuario;
         this.buscarDepartamentoUseCase = buscarDepartamentoUseCase;
         this.idempotencyRepository = idempotencyRepository;
+        this.requestFingerprintGenerator = requestFingerprintGenerator;
     }
 
     @Transactional
     public Usuario criarUsuario(CriarUsuarioInput input, String idempotencyKey){
 
-        idempotencyRepository.registrarSeNaoExistir(idempotencyKey, idempotencyKey);
+        String fingerprint = requestFingerprintGenerator.gerar(input);
+
+        boolean newKey = idempotencyRepository.registrarSeNaoExistir(idempotencyKey, fingerprint);
         
+        if (!newKey) {
+            Idempotency exists = idempotencyRepository.buscarPorChave(idempotencyKey)
+            .orElseThrow(() -> new IllegalStateException("Chave de idempotência não encontrada."));
+
+                if(!exists.getFingerPrint().equals(fingerprint)) {
+                    throw new IdempotencyKeyReutilizadaException("A chave já foi utilizada em outra sessão");
+                }
+
+                if(exists.getUsuarioId() == null) {
+                    throw new IllegalStateException("A chave não possui um resultado registrado");
+                }
+
+                return usuarioRepository.findById(exists.getUsuarioId()).orElseThrow(() -> new IllegalStateException("Usuário associado à idempotência não encontrado."));
+        }
+
         if (usuarioRepository.existsByEmailIgnoreCase(input.email())) {
             throw new UsuarioEmailJaExisteException("Email já cadastrado");
         }
@@ -61,6 +83,10 @@ public class CriarUsuarioUseCase {
         usuario.setDataAtualizacao(agora);
         usuario.setDepartamentoId(input.departamentoId());
 
-        return usuarioRepository.save(usuario);
+        Usuario usuarioSalvo = usuarioRepository.save(usuario);
+
+        idempotencyRepository.concluir(idempotencyKey, usuarioSalvo.getId());
+
+        return usuarioSalvo;
     }
 }
