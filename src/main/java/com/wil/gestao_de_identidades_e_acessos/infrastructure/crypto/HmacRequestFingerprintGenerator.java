@@ -37,7 +37,7 @@ public class HmacRequestFingerprintGenerator implements RequestFingerprintGenera
             mac.init(secretKeySpec);
 
             byte[] hmacBYTES = mac.doFinal(requestFingerprintDataSerializer.serialize(input)
-            .getBytes(StandardCharsets.UTF_8));
+            .getBytes(StandardCharsets.UTF_32));
 
             HexFormat hexFormat = HexFormat.of();
 

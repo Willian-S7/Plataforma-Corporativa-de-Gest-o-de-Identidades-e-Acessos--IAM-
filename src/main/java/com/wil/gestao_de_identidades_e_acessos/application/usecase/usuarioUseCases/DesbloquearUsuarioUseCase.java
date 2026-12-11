@@ -5,7 +5,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.wil.gestao_de_identidades_e_acessos.application.port.UsuarioRepository;
 import com.wil.gestao_de_identidades_e_acessos.domain.enums.StatusUsuario;
-import com.wil.gestao_de_identidades_e_acessos.domain.exception.UsuarioNaoBloqueadoException;
+import com.wil.gestao_de_identidades_e_acessos.domain.exception.usuarioException.UsuarioNaoBloqueadoException;
 import com.wil.gestao_de_identidades_e_acessos.domain.model.Usuario;
 
 @Service
